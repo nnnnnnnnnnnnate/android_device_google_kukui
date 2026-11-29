@@ -43,9 +43,9 @@ index 6648068..85cafb3 100644
 +        return;
 +    }
 +    const auto& description = audioPort.ext.get<AudioPortExt::device>().device.type;
-+    if (description.connection != AudioDeviceDescription::CONNECTION_ANALOG) {
-+        return;
-+    }
++    LOG(INFO) << __func__ << ": connection='" << description.connection
++              << "' type=" << static_cast<int32_t>(description.type)
++              << " connected=" << connected;
 +    const bool isInput = description.type == AudioDeviceType::IN_HEADSET;
 +    const bool isOutput = description.type == AudioDeviceType::OUT_HEADPHONE ||
 +                          description.type == AudioDeviceType::OUT_HEADSET;
@@ -327,7 +327,7 @@ new file mode 100644
 index 0000000..96786f1
 --- /dev/null
 +++ b/audio/aidl/default/include/core-impl/KukuiMixer.h
-@@ -0,0 +1,128 @@
+@@ -0,0 +1,130 @@
 +#pragma once
 +
 +extern "C" {
@@ -404,11 +404,13 @@ index 0000000..96786f1
 +        setValues("ADDA_DL_CH2 DL1_CH2", 1);
 +        setValues("HPL Mux", 2);
 +        setValues("HPR Mux", 2);
++        setValues("Headphone Volume", 15);
 +    } else {
 +        setValues("ADDA_DL_CH1 DL1_CH1", 0);
 +        setValues("ADDA_DL_CH2 DL1_CH2", 0);
 +        setValues("HPL Mux", 0);
 +        setValues("HPR Mux", 0);
++        setValues("Headphone Volume", 0);
 +        setValues("I2S3_CH1 DL1_CH1", 1);
 +        setValues("I2S3_CH2 DL1_CH2", 1);
 +    }

@@ -15,4 +15,9 @@
     <bool name="config_isDesktopModeSupported">true</bool>
     <bool name="config_canInternalDisplayHostDesktops">true</bool>
     <bool name="config_enterDesktopByDefaultOnFreeformDisplay">true</bool>
+
+    <!-- The 3.5mm jack detector (TS3A227E) only emits input switch events,
+         not extcon h2w. Without this flag AudioService never subscribes to
+         those input events, so plugging in headphones is never routed. -->
+    <bool name="config_useDevInputEventForAudioJack">true</bool>
 </resources>
