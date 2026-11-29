@@ -17,11 +17,26 @@ Tested on one Krane sku176. Other Kukui boards are not tested.
 The current image reaches the desktop from USB and from the internal
 disk. The keyboard, touchscreen, stylus, Wi-Fi, Bluetooth HID, cameras,
 battery, and sensors work on this machine. Video playback uses the
-hardware H.264 decoder. SELinux is permissive. An external display is
-not implemented.
+hardware H.264 decoder. SELinux is permissive. Video output is not
+verified.
 
 The engineering notes under `docs/` are in Chinese. The build and
 install instructions below are the ones to follow.
+
+## Download
+
+The latest published image is `Kukui-Kodama-LineageOS.zip` on the
+[kodama-20261129](https://github.com/nnnnnnnnnnnnate/android_device_google_kukui/releases/tag/kodama-20261129)
+release: a 4-SKU Kodama installer image plus its checksum file. Sizes and
+SHA-256 values are in the release notes. This repository stays the Kukui
+device tree; the published image targets the Kodama SKUs.
+
+## Known limitations
+
+- Wired USB-C adb is not physically implementable: the port stays in host
+  mode for Ctrl+U boot. Use wireless adb.
+- Video output (external display) is not verified.
+- SELinux is permissive.
 
 ## Install
 
