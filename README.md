@@ -25,11 +25,17 @@ install instructions below are the ones to follow.
 
 ## Download
 
-The latest published image is `Kukui-Kodama-LineageOS.zip` on the
-[kodama-20261129](https://github.com/nnnnnnnnnnnnate/android_device_google_kukui/releases/tag/kodama-20261129)
-release: a 4-SKU Kodama installer image plus its checksum file. Sizes and
+The latest published image is `lineage-23.2-kodama-4sku-20261201.zip` on the
+[kodama-20261201](https://github.com/nnnnnnnnnnnnate/android_device_google_kukui/releases/tag/kodama-20261201)
+release: a 4-SKU Kodama installer image plus its `.img.sha256`. Sizes and
 SHA-256 values are in the release notes. This repository stays the Kukui
-device tree; the published image targets the Kodama SKUs.
+device tree; the published image targets the Kodama SKUs. (The 2026-11-29
+source archive remains attached to the `kodama-20261129` release; later source
+changes are committed to `main`.)
+
+This build adds a touch-orientation picker to the **Install to eMMC** app
+(auto / 0° / 90° / 180° / 270° with an on-screen test), carried into the eMMC
+install.
 
 ## Known limitations
 
